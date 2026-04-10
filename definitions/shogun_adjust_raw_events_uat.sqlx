@@ -1,0 +1,15 @@
+config {
+    type: "table",
+    schema: "dwh_shogun_adjust",
+    name: "raw_events",
+    bigquery: {
+        partitionBy: "event_date"
+    }
+}
+
+SELECT
+  *
+FROM
+  `bi-prod-429601.dwh_shogun_adjust.raw_events`
+WHERE
+  environment = 'sandbox'
