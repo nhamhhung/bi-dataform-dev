@@ -2,6 +2,7 @@ config {
     type: "view",
     schema: "dwh_twomi",
     name: "app_users",
+    tags: ["once"]
 }
 
 SELECT
