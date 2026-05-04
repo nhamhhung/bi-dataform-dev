@@ -1,0 +1,14 @@
+config {
+    type: "view",
+    schema: "dwh_twomi",
+    name: "app_users",
+}
+
+SELECT
+  *
+FROM
+  ${ref("bi-dev-429601", "dwh_twomi", "members")}
+WHERE
+  SOURCE != 'internal_test'
+  OR SOURCE IS NULL
+  OR email IS NULL
