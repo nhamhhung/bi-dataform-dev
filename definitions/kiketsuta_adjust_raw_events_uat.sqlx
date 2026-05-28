@@ -1,0 +1,16 @@
+config {
+    type: "table",
+    schema: "dwh_kiketsuta_adjust",
+    name: "raw_events",
+    bigquery: {
+        partitionBy: "event_date"
+    },
+    tags: ["hourly"]
+}
+
+SELECT
+  *
+FROM
+  `bi-prod-429601.dwh_kiketsuta_adjust.raw_events`
+WHERE
+  environment = 'sandbox'
